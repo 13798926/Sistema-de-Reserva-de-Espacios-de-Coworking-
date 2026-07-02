@@ -1,0 +1,3 @@
+@echo off
+echo Abriendo la versión estática en el navegador por defecto...
+start "" "%~dp0static_site\index.html"

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Coworking - Reservas (Estático)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Smart Coworking</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link active" href="#">Reservas</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div id="alerts"></div>
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h2 style="margin:0">Reservas — Smart Coworking</h2>
+          <div class="muted">Administra salas, horarios y estados</div>
+        </div>
+        <div class="stats">
+          <div class="stat card">
+            <div class="muted">Total reservas</div>
+            <div class="num" id="totalCount">0</div>
+          </div>
+          <div class="stat card">
+            <div class="muted">Reservadas</div>
+            <div class="num" id="countReserved">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <div class="card">
+            <h4 id="formTitle">Registrar Reserva</h4>
+            <form id="formReserva">
+              <input type="hidden" id="resId">
+              <div class="mb-2">
+                <label class="form-label">Nombre del cliente</label>
+                <input class="form-control" id="cliente" placeholder="Ej. Ana Pérez" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">Sala</label>
+                <input class="form-control" id="sala" placeholder="Ej. Sala A" required>
+              </div>
+              <div class="mb-2 row">
+                <div class="col-6">
+                  <label class="form-label">Fecha</label>
+                  <input type="date" class="form-control" id="fecha" required>
+                </div>
+                <div class="col-3">
+                  <label class="form-label">Inicio</label>
+                  <input type="time" class="form-control" id="inicio" required>
+                </div>
+                <div class="col-3">
+                  <label class="form-label">Fin</label>
+                  <input type="time" class="form-control" id="fin" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Estado</label>
+                <select class="form-select" id="estado" required>
+                  <option>Reservada</option>
+                  <option>En uso</option>
+                  <option>Finalizada</option>
+                  <option>Cancelada</option>
+                </select>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-primary" type="submit" id="btnSubmit">Guardar</button>
+                <button class="btn btn-outline-secondary" type="button" id="btnClear">Limpiar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card mt-3">
+            <h6 style="margin-bottom:10px">Buscar</h6>
+            <div class="row g-2">
+              <div class="col-6"><input class="form-control" id="qCliente" placeholder="Cliente"></div>
+              <div class="col-6"><input class="form-control" id="qSala" placeholder="Sala"></div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-primary" id="btnBuscar">Buscar</button>
+              <button class="btn btn-link" id="btnMostrarTodos">Mostrar todos</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card">
+            <h4 style="margin-bottom:12px">Listado de reservas</h4>
+            <div class="table-responsive">
+              <table class="table align-middle" id="tblReservas">
+                <thead>
+                  <tr><th>Cliente</th><th>Sala</th><th>Fecha</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acciones</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
